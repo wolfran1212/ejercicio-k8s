@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: ejercicio-k8s
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/wolfran1212/ejercicio-k8s.git
+    targetRevision: HEAD
+    path: helm/microservice-chart
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
